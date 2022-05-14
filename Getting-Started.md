@@ -14,7 +14,7 @@ To get started with Mixable, the first step is to define a template. This is you
       <Enabled>true</Enabled>
     </CSharp>
 
-    <!-- Optional settings for Python (node optional). The output file is relative to the location of the template XML file. -->
+    <!-- Optional settings for Python. The output file is relative to the location of the template XML file. -->
     <Python>
       <Outputfile>../Parser.py</OutputFile>
       <Enabled>true</Enabled>
@@ -39,19 +39,16 @@ To get started with Mixable, the first step is to define a template. This is you
 </Settings>
 ``` 
 
-Once you have a template, you can override it with Override files. These can change some or all properties in template.
+Once you have a template, you can override it with Override files. These can change some or all properties in template:
+
 ```xml
 <Settings xmlns:mx="https://github.com/jamescourtney/mixable">
-  <!-- All Mixable files have a Metadata node. This tells Mixable what to do
-       when processing the file. Override files contain a base file and optionally
-       an output XML file for the merged data -->
   <mx:Metadata>
     <BaseFile>Template.mxml</BaseFile>
     <MergedXmlFile>Override.merged.xml</MergedXmlFile>
   </mx:Metadata>
 
-  <!-- Using ListMerge=Replace overrides all the elements in this list from the parent -->
-  <SimpleList mx:ListMerge="Replace">
+  <SimpleList>
     <Item>4</Item>
   </SimpleList>
   
@@ -62,4 +59,25 @@ Once you have a template, you can override it with Override files. These can cha
     </C>
   </Mapping>
 </Settings>
-``` 
+```
+
+This template produces this merged XML:
+```xml
+<Settings>
+  <SimpleList>
+    <Item>1</Item>
+    <Item>2</Item>
+    <Item>3</Item>
+    <Item>4</Item>
+  </SimpleList>
+  
+  <Mapping>
+    <A>blah</A>
+    <B>1</B>
+    <C>
+      <C>3.14159</C>
+    </C>
+    <D>true</D>
+  </Mapping>
+</Settings>
+```
